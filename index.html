@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eye Monitor & Attention Alert</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+
+    <!-- MediaPipe Libraries -->
+    <!-- We use the specific versions to ensure compatibility -->
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/control_utils/control_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh/face_mesh.js" crossorigin="anonymous"></script>
+</head>
+<body>
+
+    <div id="alert-overlay" class="hidden">
+        <div class="alert-content">
+            <h1>⚠️ ALERT ⚠️</h1>
+            <p id="alert-reason">WAKE UP!</p>
+        </div>
+    </div>
+
+    <main class="container">
+        <header>
+            <h1>Eye & Attention Monitor</h1>
+            <p>Real-time drowsiness and distraction detection</p>
+            <div class="top-controls">
+                <button id="start-btn" class="btn primary">Start Monitoring</button>
+                <button id="stop-btn" class="btn danger" style="display: none;">Stop Monitoring</button>
+            </div>
+        </header>
+
+        <section class="monitor-panel">
+            <div class="video-container">
+                <video id="input_video" class="input_video" playsinline muted></video>
+                <canvas id="output_canvas" class="output_canvas"></canvas>
+                <div class="loading-spinner" id="loader">
+                    <div class="spinner"></div>
+                    <p>Loading AI Models...</p>
+                </div>
+            </div>
+
+            <div class="stats-panel">
+                <div class="stat-card">
+                    <h3>Status</h3>
+                    <div id="status-indicator" class="status safe">ACTIVE</div>
+                </div>
+                
+                <div class="stat-card">
+                    <h3>Eyes</h3>
+                    <div class="value-row">
+                        <span>State:</span>
+                        <span id="eye-state" class="safe-text">Open</span>
+                    </div>
+                    <div class="value-row">
+                        <span>Closed Timer:</span>
+                        <span id="eye-timer">0.0s</span>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Attention</h3>
+                    <div class="value-row">
+                        <span>Gaze:</span>
+                        <span id="gaze-state" class="safe-text">Center</span>
+                    </div>
+                    <div class="value-row">
+                        <span>Distraction Timer:</span>
+                        <span id="gaze-timer">0.0s</span>
+                    </div>
+                </div>
+
+                <!-- Controls moved -->
+            </div>
+        </section>
+
+        <footer>
+            <p>Runs locally in your browser. No data is sent to the cloud.</p>
+        </footer>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
